@@ -1,5 +1,5 @@
 CREATE TABLE payments (
     id SERIAL PRIMARY KEY,
-    order_id INT NOT NULL REFERENCES nonexistent_table(id),
+    order_id INT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
     paid_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
